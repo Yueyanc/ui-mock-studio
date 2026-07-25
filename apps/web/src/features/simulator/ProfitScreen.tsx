@@ -30,6 +30,7 @@ export function ProfitScreen({ project }: ProfitScreenProps) {
           "--mock-brand": theme.brand,
           "--mock-accent": theme.accent,
           "--mock-canvas": theme.canvas,
+          "--mock-hero": `url("${import.meta.env.BASE_URL}assets/profit-hero.jpg")`,
         } as React.CSSProperties
       }
     >
@@ -126,4 +127,3 @@ export function ProfitScreen({ project }: ProfitScreenProps) {
     </div>
   );
 }
-

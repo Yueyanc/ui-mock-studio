@@ -850,7 +850,7 @@ button:disabled {
 .profit-hero.has-image {
   background-image:
     linear-gradient(165deg, color-mix(in srgb, var(--mock-brand) 88%, transparent) 0%, rgb(255 94 108 / 0.82) 61%, rgb(255 240 241 / 0.96) 100%),
-    url("/assets/profit-hero.jpg");
+    var(--mock-hero);
   background-size: cover;
   background-position: center;
 }
