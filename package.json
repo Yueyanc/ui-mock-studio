@@ -1,5 +1,5 @@
 {
-  "name": "project-template",
+  "name": "ui-mock-studio",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -13,7 +13,9 @@
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "typecheck": "tsc --noEmit",
-    "build": "bun run --filter @template/web build"
+    "test": "bun test",
+    "build": "bun run --filter @ui-mock-studio/web build",
+    "check": "bun run typecheck && bun run test && bun run build"
   },
   "dependencies": {
     "@hono/zod-validator": "^0.4.3",
