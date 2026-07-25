@@ -1,14 +1,10 @@
 import {
-  BarChart3,
   CalendarDays,
   Download,
   Filter,
-  Folder,
-  Home,
   Info,
   QrCode,
   ScrollText,
-  User,
   Users,
 } from "lucide-react";
 import type { SimulatorProject } from "./model";
@@ -17,7 +13,7 @@ interface ProfitScreenProps {
   project: SimulatorProject;
 }
 
-const navIcons = [Home, Folder, BarChart3, Users, User];
+const navIconNames = ["home", "platforms", "earnings", "team", "profile"];
 
 export function ProfitScreen({ project }: ProfitScreenProps) {
   const { page, theme } = project;
@@ -115,10 +111,14 @@ export function ProfitScreen({ project }: ProfitScreenProps) {
 
       <nav className="mock-bottom-nav">
         {page.nav.map((label, index) => {
-          const Icon = navIcons[index] ?? User;
+          const active = page.activeNav === index;
+          const iconName = navIconNames[index] ?? "profile";
+          const iconFile = `${iconName}${active ? "-active" : ""}.svg`;
           return (
-            <button type="button" className={page.activeNav === index ? "active" : ""} key={`${label}-${index}`}>
-              <Icon size={24} strokeWidth={2.1} />
+            <button type="button" className={active ? "active" : ""} key={`${label}-${index}`}>
+              <span className="mock-bottom-nav__icon">
+                <img src={`${import.meta.env.BASE_URL}assets/navigation/${iconFile}`} alt="" />
+              </span>
               <span>{label}</span>
             </button>
           );

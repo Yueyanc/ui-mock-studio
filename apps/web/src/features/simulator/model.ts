@@ -84,7 +84,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+48,953.88",
     bonus: "含个人加成 +959.88",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "assets/project-default.png",
+    image: "assets/project-play.png",
   },
   {
     id: "project-2",
@@ -95,7 +95,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+28,921.35",
     bonus: "含个人加成 +286.35",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "assets/project-default.png",
+    image: "assets/project-play.png",
   },
   {
     id: "project-3",
@@ -106,7 +106,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+5,470.50",
     bonus: "我的收益",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "assets/project-default.png",
+    image: "assets/project-green.png",
   },
 ];
 
@@ -170,7 +170,7 @@ export function createItem(): ProfitItem {
     amount: "+0.00",
     bonus: "我的收益",
     footer: "最新结算日：待结算",
-    image: "assets/project-default.png",
+    image: "assets/project-play.png",
   };
 }
 
@@ -191,5 +191,13 @@ export function parseProject(value: unknown): SimulatorProject {
   } as SimulatorProject;
 
   if (!Array.isArray(merged.page.items)) throw new Error("项目列表格式错误");
+  merged.page.items = merged.page.items.map((item, index) => {
+    const legacyDefault = item.image === "assets/project-default.png" || item.image === "/assets/project-default.png";
+    if (!legacyDefault) return item;
+    return {
+      ...item,
+      image: index === 2 ? "assets/project-green.png" : "assets/project-play.png",
+    };
+  });
   return merged;
 }

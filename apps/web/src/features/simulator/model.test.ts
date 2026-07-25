@@ -14,9 +14,11 @@ describe("simulator project model", () => {
   test("merges missing fields when importing a version 1 project", () => {
     const input = cloneProject(DEFAULT_PROJECT);
     delete (input.statusBar as Partial<typeof input.statusBar>).charging;
+    input.page.items[0].image = "assets/project-default.png";
     const parsed = parseProject(input);
     expect(parsed.statusBar.charging).toBe(false);
     expect(parsed.page.items).toHaveLength(3);
+    expect(parsed.page.items[0].image).toBe("assets/project-play.png");
   });
 
   test("rejects unsupported project data", () => {
@@ -40,4 +42,3 @@ describe("history reducer", () => {
     expect(redone.present.page.totalAmount).toBe("100.00");
   });
 });
-
