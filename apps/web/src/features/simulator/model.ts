@@ -84,7 +84,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+48,953.88",
     bonus: "含个人加成 +959.88",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "/assets/project-default.png",
+    image: "assets/project-default.png",
   },
   {
     id: "project-2",
@@ -95,7 +95,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+28,921.35",
     bonus: "含个人加成 +286.35",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "/assets/project-default.png",
+    image: "assets/project-default.png",
   },
   {
     id: "project-3",
@@ -106,7 +106,7 @@ const defaultItems: ProfitItem[] = [
     amount: "+5,470.50",
     bonus: "我的收益",
     footer: "最新结算日：2026-07-24 20:24",
-    image: "/assets/project-default.png",
+    image: "assets/project-default.png",
   },
 ];
 
@@ -170,7 +170,7 @@ export function createItem(): ProfitItem {
     amount: "+0.00",
     bonus: "我的收益",
     footer: "最新结算日：待结算",
-    image: "/assets/project-default.png",
+    image: "assets/project-default.png",
   };
 }
 
@@ -193,4 +193,3 @@ export function parseProject(value: unknown): SimulatorProject {
   if (!Array.isArray(merged.page.items)) throw new Error("项目列表格式错误");
   return merged;
 }
-
