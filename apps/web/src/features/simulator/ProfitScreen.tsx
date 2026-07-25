@@ -5,6 +5,7 @@ import {
   Info,
   QrCode,
   ScrollText,
+  UserRound,
   Users,
 } from "lucide-react";
 import type { SimulatorProject } from "./model";
@@ -117,7 +118,11 @@ export function ProfitScreen({ project }: ProfitScreenProps) {
           return (
             <button type="button" className={active ? "active" : ""} key={`${label}-${index}`}>
               <span className="mock-bottom-nav__icon">
-                <img src={`${import.meta.env.BASE_URL}assets/navigation/${iconFile}`} alt="" />
+                {iconName === "profile" ? (
+                  <UserRound size={24} strokeWidth={active ? 2.25 : 1.75} />
+                ) : (
+                  <img src={`${import.meta.env.BASE_URL}assets/navigation/${iconFile}`} alt="" />
+                )}
               </span>
               <span>{label}</span>
             </button>
