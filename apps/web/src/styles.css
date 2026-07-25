@@ -1239,14 +1239,16 @@ button:disabled {
   place-items: center;
 }
 
-.mock-bottom-nav__icon img {
+.mock-bottom-nav__icon img,
+.mock-bottom-nav__icon svg {
   width: 24px;
   height: 24px;
   object-fit: contain;
   opacity: 0.64;
 }
 
-.mock-bottom-nav button.active .mock-bottom-nav__icon img {
+.mock-bottom-nav button.active .mock-bottom-nav__icon img,
+.mock-bottom-nav button.active .mock-bottom-nav__icon svg {
   opacity: 1;
 }
 
