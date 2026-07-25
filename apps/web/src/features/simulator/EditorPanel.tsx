@@ -15,14 +15,16 @@ import {
   type SimulatorProject,
 } from "./model";
 
-type EditorTab = "content" | "projects" | "status" | "device" | "style";
+export type EditorTab = "content" | "projects" | "status" | "device" | "style";
 
 interface EditorPanelProps {
   project: SimulatorProject;
+  activeTab: EditorTab;
   onChange: (project: SimulatorProject) => void;
+  onTabChange: (tab: EditorTab) => void;
 }
 
-const tabs: Array<{ id: EditorTab; label: string }> = [
+export const editorTabs: Array<{ id: EditorTab; label: string }> = [
   { id: "content", label: "页面" },
   { id: "projects", label: "项目" },
   { id: "status", label: "状态栏" },
@@ -30,9 +32,7 @@ const tabs: Array<{ id: EditorTab; label: string }> = [
   { id: "style", label: "样式" },
 ];
 
-export function EditorPanel({ project, onChange }: EditorPanelProps) {
-  const [activeTab, setActiveTab] = useState<EditorTab>("content");
-
+export function EditorPanel({ project, activeTab, onChange, onTabChange }: EditorPanelProps) {
   function update(recipe: (draft: SimulatorProject) => void) {
     const draft = cloneProject(project);
     recipe(draft);
@@ -42,13 +42,13 @@ export function EditorPanel({ project, onChange }: EditorPanelProps) {
   return (
     <aside className="editor-panel">
       <div className="editor-tabs" role="tablist" aria-label="编辑器栏目">
-        {tabs.map((tab) => (
+        {editorTabs.map((tab) => (
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === tab.id}
             className={activeTab === tab.id ? "active" : ""}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => onTabChange(tab.id)}
             key={tab.id}
           >
             {tab.label}
@@ -412,4 +412,3 @@ function ImageField({ value, onChange }: { value: string; onChange: (value: stri
     </div>
   );
 }
-
